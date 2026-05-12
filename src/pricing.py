@@ -1,2 +1,2 @@
 def vip_price(price: int) -> int:
-    return int(price * 0.8)
+    return int(price * 0.9)
