@@ -1,0 +1,17 @@
+# 每次我把代码推到 GitHub，GitHub 就开一台临时机器，下载我的代码，安装 Python 和 pytest，然后自动执行测试。
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - run: python -m pytest -q
